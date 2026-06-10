@@ -1,0 +1,328 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Troll game color palette - dark chaotic theme */
+  --background: #0a0a0a;
+  --foreground: #00ff41;
+  --card: #111111;
+  --card-foreground: #00ff41;
+  --popover: #0f0f0f;
+  --popover-foreground: #00ff41;
+  --primary: #00ff41;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a2e;
+  --secondary-foreground: #00ffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #666666;
+  --accent: #ff00ff;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --border: #333333;
+  --input: #1a1a1a;
+  --ring: #00ff41;
+  --radius: 0.5rem;
+  
+  /* Custom troll colors */
+  --neon-green: #00ff41;
+  --neon-pink: #ff00ff;
+  --neon-cyan: #00ffff;
+  --neon-red: #ff0000;
+  --neon-yellow: #ffff00;
+  --glitch-1: #ff00ff;
+  --glitch-2: #00ffff;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    cursor: crosshair;
+  }
+}
+
+/* Glitch text effect */
+@keyframes glitch {
+  0% {
+    text-shadow: 2px 0 var(--glitch-1), -2px 0 var(--glitch-2);
+    transform: translate(0);
+  }
+  20% {
+    text-shadow: -2px 0 var(--glitch-1), 2px 0 var(--glitch-2);
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    text-shadow: 2px 0 var(--glitch-1), -2px 0 var(--glitch-2);
+    transform: translate(2px, -2px);
+  }
+  60% {
+    text-shadow: -2px 0 var(--glitch-1), 2px 0 var(--glitch-2);
+    transform: translate(-2px, 2px);
+  }
+  80% {
+    text-shadow: 2px 0 var(--glitch-1), -2px 0 var(--glitch-2);
+    transform: translate(2px, -2px);
+  }
+  100% {
+    text-shadow: 2px 0 var(--glitch-1), -2px 0 var(--glitch-2);
+    transform: translate(0);
+  }
+}
+
+/* Shake animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-5px) rotate(-1deg); }
+  20% { transform: translateX(5px) rotate(1deg); }
+  30% { transform: translateX(-5px) rotate(-1deg); }
+  40% { transform: translateX(5px) rotate(1deg); }
+  50% { transform: translateX(-5px) rotate(-1deg); }
+  60% { transform: translateX(5px) rotate(1deg); }
+  70% { transform: translateX(-5px) rotate(-1deg); }
+  80% { transform: translateX(5px) rotate(1deg); }
+  90% { transform: translateX(-5px) rotate(-1deg); }
+}
+
+/* Flicker animation */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+  52% { opacity: 0.2; }
+  54% { opacity: 0.9; }
+  56% { opacity: 0.4; }
+  58% { opacity: 1; }
+}
+
+/* Scanlines overlay */
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 4px; }
+}
+
+/* Color cycle for chaos */
+@keyframes colorCycle {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* RGB split effect */
+@keyframes rgbSplit {
+  0% {
+    text-shadow: 2px 0 #ff0000, -2px 0 #00ffff;
+  }
+  33% {
+    text-shadow: -2px 0 #ff0000, 2px 0 #00ffff;
+  }
+  66% {
+    text-shadow: 0 2px #ff0000, 0 -2px #00ffff;
+  }
+  100% {
+    text-shadow: 2px 0 #ff0000, -2px 0 #00ffff;
+  }
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--neon-green), 0 0 10px var(--neon-green), 0 0 20px var(--neon-green);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--neon-green), 0 0 20px var(--neon-green), 0 0 40px var(--neon-green);
+  }
+}
+
+/* Rotate chaos */
+@keyframes rotateScreen {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Utility classes */
+.glitch-text {
+  animation: glitch 0.3s infinite;
+}
+
+.shake {
+  animation: shake 0.5s infinite;
+}
+
+.flicker {
+  animation: flicker 0.1s infinite;
+}
+
+.scanlines::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  animation: scanlines 0.1s linear infinite;
+  z-index: 100;
+}
+
+.rgb-split {
+  animation: rgbSplit 0.2s infinite;
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+.color-cycle {
+  animation: colorCycle 3s linear infinite;
+}
+
+.rotate-chaos {
+  animation: rotateScreen 0.5s infinite;
+}
+
+/* Noise texture overlay */
+.noise-overlay::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* Troll button styles */
+.troll-button {
+  position: relative;
+  background: linear-gradient(135deg, var(--neon-green), #00cc33);
+  color: #0a0a0a;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 2px solid var(--neon-green);
+  transition: all 0.1s ease;
+}
+
+.troll-button:hover {
+  box-shadow: 0 0 20px var(--neon-green);
+  transform: scale(1.05);
+}
+
+.troll-button:active {
+  transform: scale(0.95);
+}
+
+/* Fake error styles */
+.fake-bsod {
+  background: #0078d7;
+  color: white;
+  font-family: "Segoe UI", monospace;
+}
+
+/* Win screen styles */
+.win-screen {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  animation: pulseGlow 1s infinite;
+}
+
+/* Invisible button helper */
+.invisible-hint {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.invisible-hint:hover {
+  opacity: 0.1;
+}
